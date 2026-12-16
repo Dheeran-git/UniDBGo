@@ -59,7 +59,7 @@ func (g gen) genericSQL() string {
 	case 4:
 		return fmt.Sprintf("SELECT a.%s, b.%s FROM %s a JOIN %s b ON a.id = b.%s WHERE a.%s IN (%d, %d)", c, g.col(), t, g.tbl(), "user_id", g.col(), g.n(1, 99), g.n(100, 999))
 	}
-	return fmt.Sprintf("INSERT INTO %s (%s, %s) VALUES ('%s', %d)", t, c, g.col(), g.word(), g.n(1, 999))
+	return fmt.Sprintf("INSERT INTO %s (%s, %s) VALUES ('%s', %d)", t, c, g.col(), g.word(), g.n(1, 999))  // MindMirror: Pass values as bound parameters. Never format them into the SQL text.
 }
 
 func (g gen) pgQuery() string {
